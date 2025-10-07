@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen Z Translator</title>
+    <!-- Include Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff; /* White background */
+            display: flex;
+            flex-direction: column; /* Column direction for the main content */
+            height: 100vh; /* Full viewport height */
+            margin: 0;
+            color: #000; /* Black text */
+        }
+
+        #particles-js {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .content-wrapper {
+            flex: 1; /* Takes up remaining space, allowing footer to stay at the bottom */
+            display: flex;
+            justify-content: center; /* Centers content horizontally */
+            align-items: center; /* Centers content vertically */
+            padding: 20px;
+            overflow: auto; /* Allows scrolling if content overflows */
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            background-color: #f9f9f9; /* Light background for the container */
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            width: 90%;
+            border: 2px solid #000; /* Black border */
+        }
+
+        .container:hover {
+            transform: scale(1.05);
+        }
+
+        .column {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .header {
+            font-size: 40px;
+            font-weight: 700;
+            color: #333; /* Dark color for header */
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #000; /* Black border for inputs and button */
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #fff; /* White background for inputs */
+            color: #333; /* Dark text for inputs */
+        }
+
+        input:focus, select:focus {
+            border-color: #4d90fe;
+            background-color: #f1f1f1; /* Light gray background on focus */
+        }
+
+        button {
+            background-color: #4d90fe;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background-color: #357ae8;
+        }
+
+        .output-container {
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #f1f1f1;
+            min-height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 1px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            position: relative;
+            border: 2px solid #000; /* Black border */
+        }
+
+        .translation-output {
+            font-size: 20px;
+            color: #333;
+            text-align: center;
+            line-height: 1.4;
+            word-wrap: break-word;
+            min-height: 80px;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #fff;
+            box-shadow: inset 0 1px 10px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+
+        .contact {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+            color: #333;
+        }
+
+        .contact a {
+            color: #4d90fe;
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9; /* Light background for footer */
+            color: #333;
+            width: 100%;
+            position: relative; /* Keeps footer at bottom */
+            border-top: 2px solid #000; /* Black line for footer */
+        }
+
+        footer .heart {
+            color: red;
+        }
+
+        /* Book icon in the top right corner */
+        .book-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 40px;
+            color: #333; /* Dark color for icon */
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 15;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 80%;
+            max-height: 80%;
+            overflow-y: auto;
+            color: #333;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 2px solid #000; /* Black border */
+        }
+
+        .modal-header {
+            font-size: 30px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 35px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .word-list {
+            font-size: 20px;
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+
+        .word-list li {
+            margin: 12px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .word-list li:hover {
+            background-color: #4d90fe;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Particles.js background -->
+<div id="particles-js"></div>
+
+<!-- Book icon -->
+<i class="fas fa-book book-icon" onclick="openModal()"></i>
+
+<!-- Content wrapper for the main area and the footer -->
+<div class="content-wrapper">
+    <div class="container">
+        <div class="column">
+            <div class="header">Gen Z Translator</div>
+            <input type="text" id="genZInput" placeholder="Enter text..." oninput="clearOutput()">
+            <button id="translateBtn">Translate</button>
+        </div>
+        <div class="column">
+            <div class="output-container">
+                <div class="translation-output" id="translationOutput">Translation will appear here...</div>
+            </div>
+            <div id="contactMessage" class="contact" style="display: none;">
+                If you have suggestions, please contact us at <a href="mailto:codename1121111@gmail.com">codename1121111@gmail.com</a>.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    Made with <span class="heart">♥</span> for you by Chip Hill
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="slangModal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div class="modal-header">List of Slang Words</div>
+        <ul class="word-list" id="wordList"></ul>
+    </div>
+</div>
+
+<script>
+    const slangDictionary = {
+        "yapping": "Talking a lot",
+        "lit": "Amazing or awesome",
+        "cap": "A Lie",
+        "no cap": "No lie",
+        "savage": "Cool or ruthless",
+        "fam": "Close friends or family",
+        "slay": "To perform exceptionally well",
+        "ghosted": "Ignored someone",
+        "sus": "Suspicious or shady",
+        "mood": "something relatable or how you're feeling",
+        "bet": "okay or yes",
+        "stan": "to strongly support or love someone/something",
+        "vibe": "a feeling or atmosphere",
+        "slaps": "something that is really good or amazing (like a song)",
+        "simp": "someone who is overly attentive or submissive towards someone they're attracted to",
+        "tea": "gossip or drama",
+        "drip": "stylish or fashionable",
+        "noodles": "used for a silly or playful person",
+        "fire": "really good or exciting",
+        "woke": "being socially aware or politically active",
+        "clout": "influence or popularity",
+        "flex": "to show off",
+        "fomo": "fear of missing out",
+        "shook": "surprised or shaken",
+        "lowkey": "something subtle or not wanting to draw attention",
+        "highkey": "something obvious or overt",
+        "cheugy": "someone or something that's outdated or uncool",
+        "tbh": "to be honest",
+        "sigma": "a lone wolf, someone who doesn't follow the crowd",
+        "rizz": "charisma or charm, especially in attracting someone",
+        "big mood": "relatable feeling or situation",
+        "on god": "saying something with full sincerity",
+        "ghosting": "the act of ignoring someone without explanation",
+        "canceled": "when someone or something is socially rejected or boycotted",
+        "periodt": "emphasizing the end of a statement or fact",
+        "cook": "to do something really well or perform excellently",
+        "gyat": "an acronym for girl your a** thicc",
+        "Fanum Tax": "stealing food from a friend or family.",
+        "Skibidi": " The word is used by Gen Alpha Or Gen Z to start senseless conversations, most often to compete with other people.",
+        "67": "The term "67" or "six-seven" is a viral slang phrase popularized on social media with no definitive meaning, often used nonsensically or to describe a general state of being, like "so-so," accompanied by a hand motion. It may also refer to NBA player LaMelo Ball's 6'7" height, Skrilla's song "Doot Doot (6 7)", or simply be a fun number to say. "
+    };
+
+    document.getElementById('translateBtn').addEventListener('click', function () {
+        const inputText = document.getElementById('genZInput').value.toLowerCase();
+        const outputText = slangDictionary[inputText] || "No translation found. Try again!";
+        document.getElementById('translationOutput').textContent = outputText;
+
+        // Show the contact message if translation not found
+        if (outputText === "No translation found. Try again!") {
+            document.getElementById('contactMessage').style.display = 'block';
+        } else {
+            document.getElementById('contactMessage').style.display = 'none';
+        }
+    });
+
+    function clearOutput() {
+        document.getElementById('translationOutput').textContent = "Translation will appear here...";
+        document.getElementById('contactMessage').style.display = 'none';
+    }
+
+    function openModal() {
+        const modal = document.getElementById('slangModal');
+        const wordList = document.getElementById('wordList');
+        wordList.innerHTML = '';
+        for (const slang in slangDictionary) {
+            const li = document.createElement('li');
+            li.textContent = slang;
+            li.onclick = function () {
+                document.getElementById('genZInput').value = slang;
+                document.getElementById('translationOutput').textContent = slangDictionary[slang];
+            };
+            wordList.appendChild(li);
+        }
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('slangModal').style.display = 'none';
+    }
+
+    // Particles.js settings with black lines
+    particlesJS("particles-js", {
+        "particles": {
+            "number": {
+                "value": 80,
+                "density": {
+                    "enable": true,
+                    "value_area": 800
+                }
+            },
+            "color": {
+                "value": "#000" // Black particles
+            },
+            "size": {
+                "value": 3
+            },
+            "move": {
+                "enable": true,
+                "speed": 6
+            },
+            "shape": {
+                "type": "circle"
+            },
+            "line_linked": {
+                "enable": true,
+                "distance": 150,
+                "color": "#000", // Black lines
+                "opacity": 0.4,
+                "width": 1
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
