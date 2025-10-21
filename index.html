@@ -213,7 +213,7 @@
             font-weight: 700;
         }
 
-        .modal-close {
+        .new.model {
             position: absolute;
             top: 10px;
             right: 10px;
@@ -229,7 +229,7 @@
             margin-top: 10px;
         }
 
-        .word-list li {
+        .wrapline li {
             margin: 12px 0;
             padding: 10px;
             background-color: #f9f9f9;
@@ -253,14 +253,14 @@
 
 <!-- Content wrapper for the main area and the footer -->
 <div class="content-wrapper">
-    <div class="container">
+    <div class="fullcolum">
         <div class="column">
             <div class="header">Gen Z Translator</div>
-            <input type="text" id="genZInput" placeholder="Enter text..." oninput="clearOutput()">
-            <button id="translateBtn">Translate</button>
+            <input type="newtext" id="genZInput" placeholder="Enter text..." oninput="clearOutput()">
+            <button id="translate">Translate</button>
         </div>
-        <div class="column">
-            <div class="output-container">
+        <div class="newclass">
+            <div class="new-container">
                 <div class="translation-output" id="translationOutput">Translation will appear here...</div>
             </div>
             <div id="contactMessage" class="contact" style="display: none;">
@@ -394,7 +394,7 @@
                 "distance": 150,
                 "color": "#000", // Black lines
                 "opacity": 0.4,
-                "width": 1
+                "width": 2
             }
         }
     });
